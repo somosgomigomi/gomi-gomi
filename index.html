@@ -1,294 +1,586 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Gomi Gomi | Catálogo</title>
-    <meta
-      name="claude:search"
-      content="Catálogo de Gomi Gomi: gomitas personalizadas con fotos de sus figuras y precios por tamaño."
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <style>
-:root{--fondo:#fff;--suave:#f4f5f7;--tinta:#17202b;--gris:#566170;--linea:#e1e4e9;--acento:#b3172f;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.6 Fredoka,system-ui,sans-serif}
-img{display:block;width:100%}
-.w,section{width:min(1120px,100% - 40px);margin-inline:auto}
-.barra{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linea)}
-.barra .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0}
-.marca{font-size:1.5rem;font-weight:700;color:var(--acento)}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-a{color:inherit;text-decoration:none}
-nav a:hover{color:var(--acento)}
-.btn{display:inline-block;border:0;border-radius:8px;padding:12px 24px;background:var(--acento);color:#fff;font:600 1rem Fredoka,sans-serif;cursor:pointer}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,img:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-h1,h2,p{margin:0 0 16px}
-h1{font-size:clamp(2.3rem,5vw,3.8rem);line-height:1.1}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2}
-p{color:var(--gris);max-width:60ch}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center}
-header{padding:56px 0}
-.hero{aspect-ratio:4/3;object-fit:cover;border-radius:12px}
-section{padding-top:80px}
-figure{margin:0}
-figure img{border-radius:12px}
-figcaption{padding-top:8px;font-weight:600}
-figcaption small{display:block;font-weight:400;color:var(--gris)}
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:16px}
-.figs img{aspect-ratio:1;object-fit:cover}
-.sab{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
-.sab li{display:flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--linea);border-radius:8px}
-.sab li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
-.pedido{background:var(--suave);border-radius:12px;padding:28px}
-.pedido label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.pedido input,.pedido select{width:170px;padding:10px;border:1px solid var(--linea);border-radius:8px;font:inherit}
-output{display:block;margin:8px 0 16px;font-size:2rem;font-weight:700}
-.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px}
-.galeria img{aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:zoom-in}
-.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;padding:0;list-style:none}
-.ideas li{padding:20px;border:1px solid var(--linea);border-radius:12px}
-.ideas b{display:block}
-footer{margin-top:80px;padding:48px 0;background:var(--tinta);color:#fff}
-footer h2{font-size:1.3rem}
-footer p{color:#c9d0da}
-#visor{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
-#visor::backdrop{background:#000d}
-#visor img{width:auto;max-width:96vw;max-height:82vh;margin:auto}
-#visor button{display:block;margin:0 0 10px auto;border:0;border-radius:8px;padding:10px 20px;cursor:pointer}
-header{background:linear-gradient(160deg,#fdecec,#fff6e5)}
-.btn.claro{background:#fff;color:var(--acento);box-shadow:inset 0 0 0 2px var(--acento)}
-.datos{display:flex;flex-wrap:wrap;gap:28px;padding:0;margin:32px 0 0;list-style:none;color:var(--gris)}
-.datos b{display:block;font-size:1.8rem;color:var(--tinta)}
-#lista{padding:0;list-style:none}
-#lista li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--linea)}
-#lista button{border:0;background:none;color:var(--acento);font:inherit;cursor:pointer}
-.sab li{padding:0;border:0}
-.sab li::before{display:none}
-.sab button{min-width:120px;padding:18px 24px;border:0;border-radius:45% 55% 50% 50%;color:#fff;font:600 1.1rem Fredoka,sans-serif;cursor:pointer;background:radial-gradient(ellipse 35% 22% at 28% 22%,#fff8,#fff0) var(--c);box-shadow:inset 0 -8px 12px #0004}
-.sab button:hover,.sab button.on{animation:gomita .6s}
-.sab button.on{outline:4px solid var(--tinta);outline-offset:3px}
-@keyframes gomita{30%{transform:scale(1.18,.82)}55%{transform:scale(.9,1.1)}75%{transform:scale(1.05,.95)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.figs img,.ideas img{cursor:zoom-in}
-.ideas li{padding:0;overflow:hidden}
-.ideas img{aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
-.ideas img:hover{transform:scale(1.06)}
-.ideas div{position:relative;padding:16px 20px;background:#fff}
-.redes{display:flex;flex-wrap:wrap;gap:24px;max-width:none;font-size:1.2rem}
-.redes i{font-size:1.8rem;vertical-align:middle}
-#nota{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fff;border:1px dashed var(--linea);border-radius:8px;padding:14px}
-</style>
-  </head>
-  <body>
-    <div class="barra"><div class="w">
-      <a class="marca" href="#">Gomi Gomi</a>
-      <nav aria-label="Secciones"><a href="#figuras">Figuras</a><a href="#personalizadas">Personalizadas</a><a href="#sabores">Sabores</a><a href="#surtidos">Surtidos</a></nav>
-      <a class="btn" href="#precios">Armar pedido</a>
-    </div></div>
-    <header>
-      <div class="w duo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#effaf4">
+  <meta name="description" content="Gomitas personalizadas para tus momentos especiales. Elige figura, color, sabor y arma tu pedido con Gomi Gomi en Zacapoaxtla.">
+  <title>Gomi Gomi | Gomitas que hacen especial cada momento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{
+      --ink:#24483b;--muted:#607b70;--pink:#65b995;--pink-dark:#378b69;
+      --pink-soft:#dff4e8;--peach:#dff4e8;--cream:#effaf4;--yellow:#d5efdf;
+      --line:#d5eade;--white:#fff;--shadow:0 18px 50px rgba(49,105,78,.10);
+      --radius:24px;--content:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.65 "DM Sans",sans-serif}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button,a,input,select{ -webkit-tap-highlight-color:transparent }
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6b91d6;outline-offset:3px}
+    .container{width:min(var(--content),calc(100% - 40px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(239,250,244,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,234,222,.9)}
+    .nav-wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font:600 1.65rem/1 "Fredoka",sans-serif;color:var(--pink-dark);white-space:nowrap}
+    .brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:14px;background:var(--pink-soft);color:var(--pink);font-size:1.15rem;transform:rotate(-8deg)}
+    .nav-links{display:flex;align-items:center;gap:clamp(14px,2vw,28px);font-size:.92rem;font-weight:700;color:#547466}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--pink-dark)}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:13px 22px;border:0;border-radius:999px;background:var(--pink);color:white;font-weight:800;box-shadow:0 9px 20px rgba(73,157,112,.22);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+    .btn:hover{background:var(--pink-dark);transform:translateY(-2px);box-shadow:0 12px 24px rgba(73,157,112,.28)}
+    .btn-outline{background:white;color:var(--pink-dark);box-shadow:inset 0 0 0 1.5px #a9d9bd}
+    .btn-outline:hover{background:var(--pink-soft);color:var(--pink-dark);box-shadow:inset 0 0 0 1.5px #83c9a1}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-size:1.1rem}
+    .hero{position:relative;overflow:hidden;padding:76px 0 82px;background:radial-gradient(circle at 8% 15%,#d9f3e5 0,transparent 28%),radial-gradient(circle at 88% 10%,#e2f6eb 0,transparent 26%),linear-gradient(135deg,#eaf8f0,#f4fbf6 58%,#e5f5ec)}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(73,157,112,.16);border-radius:50%;pointer-events:none}
+    .hero:before{width:360px;height:360px;right:-170px;bottom:-220px}
+    .hero:after{width:210px;height:210px;left:-120px;top:-100px}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(36px,6vw,76px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #cce8d6;border-radius:999px;background:#ffffffb8;color:var(--pink-dark);font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:"Fredoka",sans-serif}
+    h1{max-width:650px;margin:18px 0;font-size:clamp(2.65rem,5.4vw,4.7rem);line-height:1.04;letter-spacing:-.035em;font-weight:600}
+    h1 span{color:var(--pink)}
+    .hero-copy{max-width:540px;margin-bottom:26px;color:var(--muted);font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:28px;margin:36px 0 0;padding:0;list-style:none}
+    .hero-stats li{display:grid;gap:1px;color:var(--muted);font-size:.88rem}
+    .hero-stats strong{font:600 1.65rem/1.2 "Fredoka",sans-serif;color:var(--ink)}
+    .hero-photo-wrap{position:relative;max-width:540px;margin-inline:auto}
+    .hero-photo{width:100%;aspect-ratio:1.08;object-fit:cover;border:10px solid white;border-radius:34px;box-shadow:0 28px 65px rgba(120,63,74,.19);transform:rotate(2deg)}
+    .photo-note{position:absolute;left:-24px;bottom:28px;padding:13px 18px;border-radius:17px;background:white;box-shadow:var(--shadow);font-weight:800;color:var(--pink-dark);transform:rotate(-4deg)}
+    .photo-note i{margin-right:7px;color:#e7a52c}
+    section{padding:88px 0}
+    .section-heading{text-align:center;max-width:680px;margin:0 auto 38px}
+    .section-kicker{display:block;margin-bottom:9px;color:var(--pink-dark);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h2{margin-bottom:12px;font-size:clamp(2rem,4vw,3rem);line-height:1.12;font-weight:600;letter-spacing:-.02em}
+    .section-heading p,.section-intro{color:var(--muted)}
+    .section-heading p{margin:0 auto;max-width:590px}
+    .order-section{background:linear-gradient(135deg,#effaf4,#e5f5ec)}
+    .order-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,64px);align-items:center}
+    .order-info h2{font-size:clamp(2.2rem,4vw,3.3rem)}
+    .order-info>p{color:var(--muted);max-width:440px}
+    .price-points{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+    .price-chip{padding:11px 15px;border:1px solid var(--line);border-radius:15px;background:var(--cream);color:var(--muted);font-size:.9rem}
+    .price-chip strong{display:block;color:var(--ink);font:600 1.35rem "Fredoka",sans-serif}
+    .order-example{overflow:hidden;margin-top:25px;border-radius:22px;background:var(--peach)}
+    .order-example img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .order-example figcaption{padding:13px 17px;font-weight:800}
+    .order-card{padding:clamp(22px,4vw,38px);border:1px solid #dceee2;border-radius:28px;background:white;box-shadow:var(--shadow)}
+    .order-card-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+    .order-card-head h3{margin:0;font-size:1.65rem}
+    .order-card-head span{padding:6px 11px;border-radius:999px;background:var(--pink-soft);color:var(--pink-dark);font-size:.75rem;font-weight:800}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:grid;gap:7px;min-width:0}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.86rem;font-weight:800;color:#49675a}
+    .field input,.field select{width:100%;min-height:49px;padding:11px 13px;border:1px solid #d7e9dd;border-radius:13px;background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+    .field input:focus,.field select:focus{border-color:#70bb91;box-shadow:0 0 0 4px #e1f4e7}
+    .add-btn{width:100%;margin-top:19px}
+    .order-list{display:grid;gap:9px;margin:19px 0 0;padding:0;list-style:none}
+    .order-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;background:#f0faf3;font-size:.88rem}
+    .remove-btn{border:0;background:transparent;color:var(--pink-dark);font-weight:800;cursor:pointer}
+    .total-row{display:flex;justify-content:space-between;align-items:center;margin:20px 0 15px;padding-top:17px;border-top:1px solid var(--line);font-weight:800}
+    .total-row output{font:600 1.9rem "Fredoka",sans-serif;color:var(--pink-dark)}
+    .send-btn{width:100%;background:#459b70;box-shadow:0 9px 20px rgba(49,125,83,.18)}
+    .send-btn:hover{background:#347d59;box-shadow:0 12px 24px rgba(49,125,83,.24)}
+    .form-note{min-height:22px;margin:10px 0 0;color:var(--pink-dark);font-size:.85rem}
+    .catalog-section{background:linear-gradient(135deg,#e5f5ec,#effaf4)}
+    .figure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .figure-card{overflow:hidden;border:1px solid #dceee2;border-radius:21px;background:#fff;box-shadow:0 8px 25px rgba(49,105,78,.055);transition:transform .25s,box-shadow .25s}
+    .figure-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .figure-card img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+    .figure-card figcaption{padding:12px;text-align:center;font-weight:800}
+    .personal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .personal-card{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 10px 30px rgba(49,105,78,.08)}
+    .personal-card img{width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+    .personal-card figcaption{padding:19px 21px}
+    .personal-card strong{display:block;margin-bottom:5px;font:600 1.35rem "Fredoka",sans-serif}
+    .personal-card span{color:var(--muted);font-size:.92rem}
+    .flavors-section{background:linear-gradient(135deg,#e7f7ee,#f1faf4)}
+    .flavor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .flavor{--flavor:#d94b78;display:flex;align-items:center;gap:13px;min-height:88px;padding:17px;border:1px solid #dceee2;border-radius:19px;background:#fff;color:var(--ink);box-shadow:0 7px 20px rgba(92,48,67,.045)}
+    .flavor-fruit{flex:0 0 66px;width:66px;height:66px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#fff,#f8fff9);font-size:2.7rem;line-height:1;filter:drop-shadow(0 4px 3px #392b3520)}
+    .flavor{min-height:112px;padding:14px;gap:12px;border-color:#dcefe3}
+    .flavor-copy small{max-width:190px}
+    .flavor-copy{display:grid;gap:2px}
+    .flavor-copy strong{font:600 1.15rem "Fredoka",sans-serif}
+    .flavor-copy small{color:var(--muted);font-size:.82rem;line-height:1.35}
+    .gallery-section{background:linear-gradient(135deg,#effaf4,#e5f5ec)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+    .gallery-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+    .gallery-grid img:hover{transform:scale(1.025);box-shadow:var(--shadow)}
+    .ideas-section{background:linear-gradient(135deg,#e5f5ec,#effaf4)}
+    .ideas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .idea-card{overflow:hidden;border:1px solid var(--line);border-radius:21px;background:#fff;transition:transform .2s,box-shadow .2s}
+    .idea-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .idea-card img{width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+    .idea-copy{padding:17px 18px 19px;color:var(--muted);font-size:.92rem}
+    .idea-copy strong{display:block;margin-bottom:5px;color:var(--ink);font:600 1.22rem "Fredoka",sans-serif}
+    .delivery{padding:54px 0;background:#397b5b;color:#fff;text-align:center}
+    .delivery h2{font-size:2rem}
+    .delivery p{max-width:680px;margin:0 auto 22px;color:#e1f4e7}
+    .delivery .btn{background:#fff;color:#378b69;box-shadow:none}
+    footer{padding:35px 0;background:#2f6f51;color:#f0faf3}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .footer-brand{font:600 1.4rem "Fredoka",sans-serif;color:#bde8ca}
+    .footer-small{margin:5px 0 0;color:#cce5d4;font-size:.82rem}
+    .socials{display:flex;gap:12px}
+    .socials a{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #80b797;border-radius:999px;color:#fff;font-weight:700;font-size:.9rem;transition:background .2s}
+    .socials a:hover{background:#438766}
+    .socials i{font-size:1.1rem}
+    .lightbox{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgba(31,20,29,.88)}
+    .lightbox.open{display:grid}
+    .lightbox img{max-width:min(100%,1000px);max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 60px #0007}
+    .lightbox-close{position:absolute;top:18px;right:20px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:1.2rem;cursor:pointer}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Carruseles responsivos de formas y surtidos */
+    .carousel{position:relative}
+    .carousel-viewport{overflow:hidden;padding:5px 2px 18px;touch-action:pan-y}
+    .carousel-track{display:flex;gap:18px;transition:transform .55s ease;will-change:transform}
+    .carousel-track>.figure-card{flex:0 0 calc((100% - 54px)/4);min-width:0}
+    .carousel-track>.gallery-slide{flex:0 0 calc((100% - 52px)/5);min-width:0}
+    .gallery-slide{overflow:hidden;border-radius:18px}
+    .gallery-slide img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+    .carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px}
+    .carousel-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid #a9d9bd;border-radius:50%;background:#fff;color:var(--pink-dark);cursor:pointer;transition:background .2s,transform .2s}
+    .carousel-arrow:hover{background:var(--pink-soft);transform:scale(1.06)}
+    .carousel-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+    .carousel-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#c6e5d0;cursor:pointer;transition:width .2s,background .2s}
+    .carousel-dot.active{width:22px;border-radius:999px;background:var(--pink)}
+    @media(max-width:900px){
+      .carousel-track>.figure-card{flex-basis:calc((100% - 36px)/3)}
+      .carousel-track>.gallery-slide{flex-basis:calc((100% - 39px)/4)}
+    }
+    @media(max-width:720px){
+      .carousel-viewport{padding:5px 0 18px}
+      .carousel-track{gap:14px}
+      /* Tarjetas tipo cartel: una protagonista y un adelanto de la siguiente */
+      .carousel-track>.figure-card,
+      .carousel-track>.gallery-slide{flex:0 0 84%;}
+      .figure-card{border-radius:24px}
+      .figure-card img{aspect-ratio:1.08}
+      .figure-card figcaption{padding:15px;font-size:1.05rem}
+      .gallery-slide{border-radius:24px}
+      .gallery-slide img{aspect-ratio:1.08}
+      .carousel-arrow{width:36px;height:36px}
+      .carousel-controls{margin-top:2px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .carousel-track{transition:none}
+    }
+
+    @media(max-width:900px){
+      .nav-links{gap:13px;font-size:.84rem}
+      .hero-grid{gap:35px}.figure-grid{grid-template-columns:repeat(3,1fr)}
+      .gallery-grid{grid-template-columns:repeat(4,1fr)}
+      .ideas-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:720px){
+      html{scroll-padding-top:76px}
+      .nav-wrap{min-height:68px;flex-wrap:wrap}
+      .menu-toggle{display:grid;place-items:center}
+      .nav-links{display:none;order:3;width:100%;padding:5px 0 16px;flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:10px 4px;border-top:1px solid var(--line)}
+      .nav-cta{display:none}
+      .hero{padding:54px 0 60px}
+      .hero-grid,.order-grid{grid-template-columns:1fr}
+      .hero-copy{font-size:1rem}
+      .hero-photo-wrap{width:min(88%,480px);margin:5px auto 0}
+      .photo-note{left:-15px}
+      section{padding:66px 0}
+      .order-info{max-width:600px}
+      .order-example{display:none}
+      .figure-grid{grid-template-columns:repeat(2,1fr);gap:13px}
+      .personal-grid{gap:15px}
+      .gallery-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+      .gallery-grid img{border-radius:13px}
+    }
+    @media(max-width:480px){
+      .container{width:min(var(--content),calc(100% - 28px))}
+      .brand{font-size:1.45rem}
+      h1{font-size:2.65rem}
+      .hero-stats{gap:18px}
+      .hero-stats strong{font-size:1.45rem}
+      .hero-actions .btn{width:100%}
+      .order-card{padding:20px 16px;border-radius:22px}
+      .form-grid{grid-template-columns:1fr;gap:13px}
+      .field.full{grid-column:auto}
+      .personal-grid{grid-template-columns:1fr}
+      .personal-card img{aspect-ratio:16/9}
+      .flavor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .flavor{min-height:78px;padding:12px;gap:10px}
+      .flavor-fruit{flex-basis:48px;width:48px;height:48px;font-size:2rem;border-radius:14px}
+      .flavor-copy strong{font-size:1rem}
+      .flavor-copy small{font-size:.74rem}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .ideas-grid{grid-template-columns:1fr}
+      .footer-inner{flex-direction:column;text-align:center}
+      .socials{flex-wrap:wrap;justify-content:center}
+      .photo-note{font-size:.83rem}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="Gomi Gomi, inicio"><span class="brand-mark"><i class="fa-solid fa-candy-cane"></i></span>Gomi Gomi</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#figuras">Figuras</a><a href="#personalizadas">Personalizadas</a><a href="#sabores">Sabores</a><a href="#surtidos">Galería</a><a href="#sugerencias">Ideas</a>
+      </nav>
+      <a class="btn nav-cta" href="#precios">Armar mi pedido <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <h1>Gomitas personalizadas para tus momentos especiales</h1>
-          <p>Tú eliges figura, color, sabor y mensaje. Entregas solo en el centro de Zacapoaxtla.</p>
-          <a class="btn" href="#precios">Armar pedido</a> <a class="btn claro" href="#figuras">Ver figuras</a>
-          <ul class="datos"><li><b>$2.50</b>desde, por pieza</li><li><b>7</b>figuras</li><li><b>8</b>sabores</li></ul>
+          <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Un detalle hecho para ti</span>
+          <h1>Pequeños detalles, <span>grandes sonrisas.</span></h1>
+          <p class="hero-copy">Gomitas personalizadas para tus momentos especiales. Elige tus figuras, colores y sabores favoritos, y convierte cualquier ocasión en un recuerdo delicioso.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#precios">Crear mi pedido <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-outline" href="#figuras">Explorar figuras</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>Desde $2.50</strong>por pieza</li>
+            <li><strong>7 figuras</strong>para elegir</li>
+            <li><strong>8 sabores</strong>deliciosos</li>
+          </ul>
         </div>
-        <img class="hero" src="fotos/plato-con-gomitas-de-colores-en-forma-de.jpg" alt="Plato con gomitas de colores en forma de flores, rosas y corazones" />
-      </div>
-    </header>
-    <main>
-    <section id="precios">
-      <div class="duo">
-        <div>
-          <h2>Arma tu pedido</h2>
-          <p>Gomita chica: $2.50. Gomita grande: $5. Los diseños personalizados se cotizan aparte.</p>
-          <figure><img src="fotos/gomitas-chicas-rojas-en-forma-de-rosa.jpg" alt="Gomitas chicas rojas en forma de rosa" /><figcaption>Gomitas chicas</figcaption></figure>
-        </div>
-        <div class="pedido">
-          <label>Tu nombre <input id="nombre" type="text" autocomplete="name" maxlength="60" /></label>
-          <label>Figura <select id="figura"><option>Rosa</option><option>Regalo</option><option>Corazón</option><option>Piña</option><option>Flor</option><option>Margarita</option><option>Tulipán</option></select></label>
-          <label>Sabor <select id="sabor"><option>Fresa</option><option>Grosella</option><option>Mango</option><option>Piña</option><option>Naranja</option><option>Menta</option><option>Tamarindo</option><option>Uva</option></select></label>
-          <label>Tamaño <select id="tam"><option value="2.5">Chica, $2.50</option><option value="5">Grande, $5</option></select></label>
-          <label>Cantidad <input id="cant" type="number" min="1" step="1" value="1" inputmode="numeric" /></label>
-          <button class="btn claro" type="button" id="agregar">+ Agregar al pedido</button>
-          <ul id="lista" aria-live="polite"></ul>
-          <output id="total" aria-live="polite">Total: $0.00</output>
-          <pre id="nota" hidden></pre>
-          <a class="btn" id="enviar" href="https://ig.me/m/go_mi_go_mi" target="_blank" rel="noopener">Contactar a la vendedora</a>
-          <p id="aviso" role="status"></p>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo zoomable" src="fotos/plato-con-gomitas-de-colores-en-forma-de.jpg" alt="Plato con gomitas de colores en forma de flores, rosas y corazones">
+          <div class="photo-note"><i class="fa-solid fa-heart"></i> Hechas con cariño</div>
         </div>
       </div>
     </section>
-    <section id="figuras">
-      <h2>Figuras</h2>
-      
-      <div class="figs" tabindex="0">
-        <figure><img src="fotos/gomita-en-forma-de-rosa.jpg" alt="Gomita en forma de rosa" loading="lazy" /><figcaption>Rosa</figcaption></figure>
-        <figure><img src="fotos/gomita-en-forma-de-regalo.jpg" alt="Gomita en forma de regalo" loading="lazy" /><figcaption>Regalo</figcaption></figure>
-        <figure><img src="fotos/gomita-en-forma-de-corazon.jpg" alt="Gomita en forma de corazón" loading="lazy" /><figcaption>Corazón</figcaption></figure>
-        <figure><img src="fotos/gomita-en-forma-de-pina.jpg" alt="Gomita en forma de piña" loading="lazy" /><figcaption>Piña</figcaption></figure>
-        <figure><img src="fotos/gomita-en-forma-de-flor.jpg" alt="Gomita en forma de flor" loading="lazy" /><figcaption>Flor</figcaption></figure>
-        <figure><img src="fotos/gomitamargarita.jpeg" alt="Gomita en forma de margarita" loading="lazy" /><figcaption>Margarita</figcaption></figure>
-        <figure><img src="fotos/gomita-en-forma-de-tulipan.jpg" alt="Gomita en forma de tulipán" loading="lazy" /><figcaption>Tulipán</figcaption></figure>
+
+    <section class="order-section" id="precios">
+      <div class="container order-grid">
+        <div class="order-info">
+          <span class="section-kicker">Tu antojo, a tu manera</span>
+          <h2>Arma un pedido tan único como tú.</h2>
+          <p>Combina figura, sabor y tamaño. Agrega las piezas que quieras y revisa el total antes de enviarnos tu pedido.</p>
+          <div class="price-points">
+            <div class="price-chip"><strong>$2.50</strong>Gomita chica</div>
+            <div class="price-chip"><strong>$5.00</strong>Gomita grande</div>
+          </div>
+          <p class="section-intro">¿Tienes una idea especial? Los diseños personalizados se cotizan por separado.</p>
+          <figure class="order-example">
+            <img src="fotos/gomitas-chicas-rojas-en-forma-de-rosa.jpg" alt="Gomitas chicas rojas en forma de rosa" loading="lazy">
+            <figcaption>Un detalle dulce para regalar o compartir.</figcaption>
+          </figure>
+        </div>
+
+        <div class="order-card">
+          <div class="order-card-head"><h3>Tu pedido</h3><span><i class="fa-solid fa-wand-magic-sparkles"></i> Personalízalo</span></div>
+          <div class="form-grid">
+            <div class="field full"><label for="nombre">¿Cómo te llamas?</label><input id="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Escribe tu nombre"></div>
+            <div class="field"><label for="figura">Figura</label><select id="figura"><option>Rosa</option><option>Regalo</option><option>Corazón</option><option>Piña</option><option>Flor</option><option>Margarita</option><option>Tulipán</option></select></div>
+            <div class="field"><label for="sabor">Sabor</label><select id="sabor"><option>Fresa</option><option>Grosella</option><option>Mango</option><option>Piña</option><option>Naranja</option><option>Menta</option><option>Tamarindo</option><option>Uva</option></select></div>
+            <div class="field"><label for="tam">Tamaño</label><select id="tam"><option value="2.5">Chica · $2.50</option><option value="5">Grande · $5.00</option></select></div>
+            <div class="field"><label for="cant">Cantidad</label><input id="cant" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></div>
+          </div>
+          <button class="btn btn-outline add-btn" id="agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar al pedido</button>
+          <ul class="order-list" id="lista" aria-live="polite"></ul>
+          <div class="total-row"><span>Total estimado</span><output id="total" aria-live="polite">$0.00</output></div>
+          <button class="btn send-btn" id="enviar" type="button"><i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp</button>
+          <p class="form-note" id="aviso" role="status"></p>
+        </div>
       </div>
     </section>
+
+    <section class="catalog-section" id="figuras">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Elige tu favorita</span><h2>Figuras para cada ocasión</h2><p>Detalles divertidos, tiernos y llenos de color para darle personalidad a tus gomitas.</p></div>
+        <div class="carousel" data-carousel aria-label="Carrusel de formas y figuras">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-rosa.jpg" alt="Gomita en forma de rosa" loading="lazy"><figcaption>Rosa</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-regalo.jpg" alt="Gomita en forma de regalo" loading="lazy"><figcaption>Regalo</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-corazon.jpg" alt="Gomita en forma de corazón" loading="lazy"><figcaption>Corazón</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-pina.jpg" alt="Gomita en forma de piña" loading="lazy"><figcaption>Piña</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-flor.jpg" alt="Gomita en forma de flor" loading="lazy"><figcaption>Flor</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomitamargarita.jpeg" alt="Gomita en forma de margarita" loading="lazy"><figcaption>Margarita</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-tulipan.jpg" alt="Gomita en forma de tulipán" loading="lazy"><figcaption>Tulipán</figcaption></figure>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-arrow" type="button" data-prev aria-label="Figuras anteriores"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="carousel-dots" data-dots aria-label="Páginas de figuras"></div>
+            <button class="carousel-arrow" type="button" data-next aria-label="Siguientes figuras"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="personalizadas">
-      <h2>Personalizadas</h2>
-      <p>Todo es comestible y lo armamos en una presentación elegante. Pide tu cotización según el diseño.</p>
-      <div class="duo">
-        <figure><img src="fotos/esferas-del-dragon.jpg" alt="Esferas del dragón" loading="lazy" /><figcaption>Esferas del dragón<small>Junta las siete esferas y pide tu deseo. Shenlong no viene incluido.</small></figcaption></figure>
-        <figure><img src="fotos/mensajes-personalizados.jpg" alt="Mensajes personalizados" loading="lazy" /><figcaption>Mensajes personalizados<small>Saca tu lado cursi y dilo con gomitas.<br />*Aplican restricciones.</small></figcaption></figure>
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Un toque especial</span><h2>También hacemos ideas personalizadas</h2><p>Cuéntanos qué tienes en mente. Creamos presentaciones especiales para sorprender a esa persona importante.</p></div>
+        <div class="personal-grid">
+          <figure class="personal-card"><img class="zoomable" src="fotos/esferas-del-dragon.jpg" alt="Esferas del dragón" loading="lazy"><figcaption><strong>Esferas del dragón</strong><span>Junta las siete esferas y pide tu deseo. Shenlong no viene incluido.</span></figcaption></figure>
+          <figure class="personal-card"><img class="zoomable" src="fotos/mensajes-personalizados.jpg" alt="Mensajes personalizados" loading="lazy"><figcaption><strong>Mensajes personalizados</strong><span>Saca tu lado cursi y dilo con gomitas. *Aplican restricciones.</span></figcaption></figure>
+        </div>
       </div>
     </section>
-    <section id="sabores">
-      <h2>Sabores</h2>
-      <p id="frase" aria-live="polite">Toca un sabor, o deja que la suerte decida.</p>
-      <p><button class="btn" type="button" id="suerte">Sorpréndeme</button></p>
-      <ul class="sab">
-        <li style="--c: #c4123f"><button type="button" data-s="Fresa" data-f="La clásica que nunca falla.">Fresa</button></li>
-        <li style="--c: #8e0e4c"><button type="button" data-s="Grosella" data-f="Para quien ama lo intenso.">Grosella</button></li>
-        <li style="--c: #a85d00"><button type="button" data-s="Mango" data-f="Un pedacito de verano.">Mango</button></li>
-        <li style="--c: #7d6a00"><button type="button" data-s="Piña" data-f="Dulce y con chispa.">Piña</button></li>
-        <li style="--c: #b04e00"><button type="button" data-s="Naranja" data-f="Pura alegría.">Naranja</button></li>
-        <li style="--c: #0d7a63"><button type="button" data-s="Menta" data-f="Fresca como un primer beso.">Menta</button></li>
-        <li style="--c: #7a4420"><button type="button" data-s="Tamarindo" data-f="Con sabor bien mexicano.">Tamarindo</button></li>
-        <li style="--c: #5b2a86"><button type="button" data-s="Uva" data-f="Dulzura en morado.">Uva</button></li>
-      </ul>
-    </section>
-    <section id="surtidos">
-      <h2>Surtidos</h2>
-      <p>Toca una foto para verla completa.</p>
-      <div class="galeria">
-        <img src="fotos/surtido-naranja-rojo-y-verde.jpg" alt="Surtido naranja, rojo y verde" loading="lazy" />
-        <img src="fotos/surtido-rojo-y-morado.jpg" alt="Surtido rojo y morado" loading="lazy" />
-        <img src="fotos/rosas-y-corazones-rojos-y-verdes.jpg" alt="Rosas y corazones rojos y verdes" loading="lazy" />
-        <img src="fotos/corazones-rojos-con-tarjeta-de-regalo.jpg" alt="Corazones rojos con tarjeta de regalo" loading="lazy" />
-        <img src="fotos/rosas-y-corazones-rojos-y-verdes-2.jpg" alt="Rosas y corazones rojos y verdes" loading="lazy" />
-        <img src="fotos/flores-amarillas-y-verdes.jpg" alt="Flores amarillas y verdes" loading="lazy" />
-        <img src="fotos/charola-de-rosas-corazones-y-tulipanes.jpg" alt="Charola de rosas, corazones y tulipanes" loading="lazy" />
-        <img src="fotos/surtido-grande-de-frutas-y-rosas.jpg" alt="Surtido grande de frutas y rosas" loading="lazy" />
-        <img src="fotos/surtido-grande-de-corazones.jpg" alt="Surtido grande de corazones" loading="lazy" />
-        <img src="fotos/caja-de-regalo-rosa-con-gomitas-surtidas.jpg" alt="Caja de regalo rosa con gomitas surtidas" loading="lazy" />
+
+    <section class="flavors-section" id="sabores">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Un mundo de sabor</span><h2>Nuestros sabores disponibles</h2><p>Conoce cada sabor acompañado de su fruta: fresas, mango, piña y más, con un toque fresco y natural.</p></div>
+        <div class="flavor-grid" aria-label="Catálogo de sabores disponibles">
+          <div class="flavor" style="--flavor:#d52d54"><span class="flavor-fruit" role="img" aria-label="Fresa partida">🍓</span><span class="flavor-copy"><strong>Fresa</strong><small>Dulce y frutal, un clásico.</small></span></div>
+          <div class="flavor" style="--flavor:#8e0e4c"><span class="flavor-fruit" role="img" aria-label="Grosellas">🫐</span><span class="flavor-copy"><strong>Grosella</strong><small>Un sabor intenso y delicioso.</small></span></div>
+          <div class="flavor" style="--flavor:#e5a12a"><span class="flavor-fruit" role="img" aria-label="Mango abierto">🥭</span><span class="flavor-copy"><strong>Mango</strong><small>Dulce y tropical.</small></span></div>
+          <div class="flavor" style="--flavor:#e9c83d"><span class="flavor-fruit" role="img" aria-label="Piña partida">🍍</span><span class="flavor-copy"><strong>Piña</strong><small>Frutal con un toque alegre.</small></span></div>
+          <div class="flavor" style="--flavor:#f17b32"><span class="flavor-fruit" role="img" aria-label="Naranja en rodaja">🍊</span><span class="flavor-copy"><strong>Naranja</strong><small>Cítrico y refrescante.</small></span></div>
+          <div class="flavor" style="--flavor:#2b9b79"><span class="flavor-fruit" role="img" aria-label="Hojas de menta">🌿</span><span class="flavor-copy"><strong>Menta</strong><small>Fresco y diferente.</small></span></div>
+          <div class="flavor" style="--flavor:#9b5c35"><span class="flavor-fruit" role="img" aria-label="Tamarindo">🫘</span><span class="flavor-copy"><strong>Tamarindo</strong><small>Con ese toque mexicano.</small></span></div>
+          <div class="flavor" style="--flavor:#7542a5"><span class="flavor-fruit" role="img" aria-label="Uvas">🍇</span><span class="flavor-copy"><strong>Uva</strong><small>Dulce y frutal.</small></span></div>
+        </div>
       </div>
     </section>
-    <section id="sugerencias">
-      <h2>Sugerencias para tu pedido</h2>
-      <ul class="ideas">
-        <li><img src="fotos/corazones-rojos-con-tarjeta-de-regalo.jpg" alt="Idea para aniversario" loading="lazy" /><div><b>Aniversario</b>Rosas y corazones de fresa con tu mensaje.</div></li>
-        <li><img src="fotos/esferas-del-dragon.jpg" alt="Idea para cumpleaños" loading="lazy" /><div><b>Cumpleaños</b>Esferas del dragón o un surtido de colores.</div></li>
-        <li><img src="fotos/flores-amarillas-y-verdes.jpg" alt="Idea para día de las madres" loading="lazy" /><div><b>Día de las madres</b>Caja de flores, margaritas y tulipanes.</div></li>
-        <li><img src="fotos/surtido-grande-de-frutas-y-rosas.jpg" alt="Idea para fiestas y eventos" loading="lazy" /><div><b>Fiestas y eventos</b>Figuras chicas surtidas para la mesa de dulces.</div></li>
-        <li><img src="fotos/surtido-naranja-rojo-y-verde.jpg" alt="Idea para si te gusta lo mexicano" loading="lazy" /><div><b>Si te gusta lo mexicano</b>Prueba el sabor tamarindo.</div></li>
-      </ul>
+
+    <section class="gallery-section" id="surtidos">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Hechas para compartir</span><h2>Un poquito de inspiración</h2><p>Conoce algunas de nuestras combinaciones y presentaciones. Toca una imagen para verla más grande.</p></div>
+        <div class="carousel" data-carousel aria-label="Carrusel de surtidos">
+          <div class="carousel-viewport">
+            <div class="carousel-track">
+              <div class="gallery-slide"><img class="zoomable" src="fotos/surtido-naranja-rojo-y-verde.jpg" alt="Surtido naranja, rojo y verde" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/surtido-rojo-y-morado.jpg" alt="Surtido rojo y morado" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/rosas-y-corazones-rojos-y-verdes.jpg" alt="Rosas y corazones rojos y verdes" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/corazones-rojos-con-tarjeta-de-regalo.jpg" alt="Corazones rojos con tarjeta de regalo" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/rosas-y-corazones-rojos-y-verdes-2.jpg" alt="Rosas y corazones rojos y verdes" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/flores-amarillas-y-verdes.jpg" alt="Flores amarillas y verdes" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/charola-de-rosas-corazones-y-tulipanes.jpg" alt="Charola de rosas, corazones y tulipanes" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/surtido-grande-de-frutas-y-rosas.jpg" alt="Surtido grande de frutas y rosas" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/surtido-grande-de-corazones.jpg" alt="Surtido grande de corazones" loading="lazy"></div>
+              <div class="gallery-slide"><img class="zoomable" src="fotos/caja-de-regalo-rosa-con-gomitas-surtidas.jpg" alt="Caja de regalo rosa con gomitas surtidas" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-arrow" type="button" data-prev aria-label="Surtidos anteriores"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="carousel-dots" data-dots aria-label="Páginas de surtidos"></div>
+            <button class="carousel-arrow" type="button" data-next aria-label="Siguientes surtidos"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
     </section>
-    </main>
-    <footer><div class="w">
-      <h2>Entregas</h2>
-      <p>Entregamos únicamente en el centro de Zacapoaxtla. No hacemos envíos, porque las gomitas se pueden maltratar en el viaje y queremos que las recibas bonitas.</p>
-      <h2>Opiniones de clientes</h2>
-      <p>¿Ya probaste nuestras gomitas? Mándanos tu opinión y foto, ¡nos encantará compartirla!</p>
-    <p class="redes">
-        <a id="wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span>WhatsApp muy pronto</span></a>
-        <a href="https://www.instagram.com/go_mi_go_mi" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @go_mi_go_mi</a>
-      </p></div></footer>
-    <dialog id="visor" aria-label="Foto ampliada">
-      <button type="button">Cerrar ✕</button><img alt="" />
-    </dialog>
-    <script>
-      const v = document.getElementById("visor"),
-        g = v.querySelector("img");
-      document.querySelectorAll(".galeria img, .figs img, .ideas img").forEach((i) => {
-        i.tabIndex = 0;
-        i.setAttribute("role", "button");
-        const abrir = () => {
-          g.src = i.src;
-          g.alt = i.alt;
-          v.showModal();
-        };
-        i.onclick = abrir;
-        i.onkeydown = (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            abrir();
-          }
-        };
-      });
-      v.onclick = (e) => {
-        if (e.target !== g) v.close();
-      };
-    </script>
+
+    <section class="ideas-section" id="sugerencias">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">¿Necesitas una idea?</span><h2>Un detalle dulce para cada momento</h2><p>Inspírate con algunas opciones y personaliza tu combinación favorita.</p></div>
+        <div class="ideas-grid">
+          <article class="idea-card"><img class="zoomable" src="fotos/corazones-rojos-con-tarjeta-de-regalo.jpg" alt="Idea para aniversario" loading="lazy"><div class="idea-copy"><strong>Aniversario</strong>Rosas y corazones de fresa con tu mensaje.</div></article>
+          <article class="idea-card"><img class="zoomable" src="fotos/esferas-del-dragon.jpg" alt="Idea para cumpleaños" loading="lazy"><div class="idea-copy"><strong>Cumpleaños</strong>Esferas del dragón o un surtido de colores.</div></article>
+          <article class="idea-card"><img class="zoomable" src="fotos/flores-amarillas-y-verdes.jpg" alt="Idea para día de las madres" loading="lazy"><div class="idea-copy"><strong>Día de las madres</strong>Caja de flores, margaritas y tulipanes.</div></article>
+          <article class="idea-card"><img class="zoomable" src="fotos/surtido-grande-de-frutas-y-rosas.jpg" alt="Idea para fiestas y eventos" loading="lazy"><div class="idea-copy"><strong>Fiestas y eventos</strong>Figuras chicas surtidas para la mesa de dulces.</div></article>
+          <article class="idea-card"><img class="zoomable" src="fotos/surtido-naranja-rojo-y-verde.jpg" alt="Idea para amantes de los sabores mexicanos" loading="lazy"><div class="idea-copy"><strong>Un toque mexicano</strong>Prueba el sabor tamarindo.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery">
+      <div class="container">
+        <span class="section-kicker" style="color:#c8efd4">Con mucho cariño</span>
+        <h2>Tu pedido, hecho especialmente para ti.</h2>
+        <p>Entregamos únicamente en el centro de Zacapoaxtla. Por el momento no hacemos envíos, para cuidar que tus gomitas lleguen bonitas y en perfectas condiciones.</p>
+        <a class="btn" href="#precios">¡Vamos a crear tu pedido! <i class="fa-solid fa-heart"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><div class="footer-brand">Gomi Gomi <i class="fa-solid fa-heart"></i></div><p class="footer-small">Gomitas hechas para compartir momentos felices.</p></div>
+      <div class="socials">
+        <a id="wa" href="https://wa.me/522331343478" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://www.instagram.com/go_mi_go_mi" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @go_mi_go_mi</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightboxImage" alt="">
+  </div>
+
   <script>
-      // Pon aquí el número con 52 y sin espacios
-      const WHATSAPP = "522331343478";
-      const $ = (id) => document.getElementById(id);
-      const pedido = [];
-      const total = () => pedido.reduce((t, p) => t + p.cant * p.precio, 0);
-      const texto = (p) => `* ${p.cant} pzs × Figura: ${p.figura}, Tamaño: ${p.precio === 5 ? "grande" : "chica"}, Sabor: ${p.sabor}`;
-      const nota = () => `¡Hola! Soy ${$("nombre").value.trim()}. Me interesan tus productos, me gustaría hacer este pedido:\n\n${pedido.map(texto).join("\n")}\n\nTotal: $${total().toFixed(2)}`;
-      function mostrar() {
-        $("nota").hidden = !pedido.length;
-        $("nota").textContent = nota();
-      }
-      function pintar() {
-        $("lista").replaceChildren(...pedido.map((p, i) => {
-          const li = document.createElement("li");
-          const b = document.createElement("button");
-          b.type = "button";
-          b.textContent = "Quitar";
-          b.onclick = () => { pedido.splice(i, 1); pintar(); };
-          li.append(texto(p), b);
-          return li;
-        }));
-        $("total").textContent = "Total: $" + total().toFixed(2);
-        $("aviso").textContent = "";
-        mostrar();
-      }
-      $("nombre").oninput = mostrar;
-      $("agregar").onclick = () => {
-        const cant = Math.floor(Number($("cant").value));
-        if (!(cant > 0)) return ($("aviso").textContent = "Escribe una cantidad válida.");
-        pedido.push({ cant, figura: $("figura").value, sabor: $("sabor").value, precio: Number($("tam").value) });
-        pintar();
+
+    // Carruseles automáticos: se adaptan al ancho de PC, tablet y celular.
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const viewport = carousel.querySelector(".carousel-viewport");
+      const track = carousel.querySelector(".carousel-track");
+      const slides = [...track.children];
+      const dotsWrap = carousel.querySelector("[data-dots]");
+      const prev = carousel.querySelector("[data-prev]");
+      const next = carousel.querySelector("[data-next]");
+      let index = 0;
+      let timer;
+      let startX = 0;
+      let pointerDown = false;
+
+      const visibleCount = () => {
+        if (window.matchMedia("(max-width:720px)").matches) return 1;
+        if (window.matchMedia("(max-width:900px)").matches) return 3;
+        return carousel.getAttribute("aria-label").includes("surtidos") ? 5 : 4;
       };
-      $("enviar").onclick = (e) => {
-        const falta = !$("nombre").value.trim() ? "Escribe tu nombre." : !pedido.length ? "Primero agrega gomitas a tu pedido." : "";
-        if (falta) {
-          e.preventDefault();
-          $("aviso").textContent = falta;
-          return;
+      const maxIndex = () => Math.max(0, slides.length - visibleCount());
+      const stepSize = () => {
+        if (!slides.length) return 0;
+        const style = getComputedStyle(track);
+        return slides[0].getBoundingClientRect().width + parseFloat(style.columnGap || style.gap || 0);
+      };
+      const renderDots = () => {
+        dotsWrap.replaceChildren();
+        for (let i = 0; i <= maxIndex(); i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot";
+          dot.setAttribute("aria-label", `Ir al grupo ${i + 1}`);
+          dot.addEventListener("click", () => { index = i; update(); restart(); });
+          dotsWrap.append(dot);
         }
-        if (WHATSAPP) {
-          e.currentTarget.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(nota())}`;
-          return;
+      };
+      const update = () => {
+        index = Math.min(index, maxIndex());
+        track.style.transform = `translateX(${-index * stepSize()}px)`;
+        [...dotsWrap.children].forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+          dot.setAttribute("aria-current", i === index ? "true" : "false");
+        });
+      };
+      const move = (direction) => {
+        index = index >= maxIndex() && direction > 0 ? 0 :
+                index <= 0 && direction < 0 ? maxIndex() : index + direction;
+        update();
+      };
+      const stop = () => window.clearInterval(timer);
+      const start = () => {
+        stop();
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && maxIndex() > 0) {
+          timer = window.setInterval(() => move(1), 3000);
         }
-        // Instagram no permite rellenar el mensaje: se copia para pegarlo en el chat
-        navigator.clipboard?.writeText(nota()).catch(() => {});
-        $("aviso").textContent = "Se abrirá Instagram. Pega tu nota en el chat; si no se pegó, cópiala de arriba.";
       };
-      const sabores = [...document.querySelectorAll(".sab button")];
-      const elegir = (b) => {
-        sabores.forEach((x) => x.classList.remove("on"));
-        void b.offsetWidth;
-        b.classList.add("on");
-        $("sabor").value = b.dataset.s;
-        $("frase").textContent = `${b.dataset.s}: ${b.dataset.f} Ya quedó elegido en tu pedido.`;
-      };
-      sabores.forEach((b) => (b.onclick = () => elegir(b)));
-      $("suerte").onclick = () => elegir(sabores[Math.floor(Math.random() * sabores.length)]);
-      if (WHATSAPP) {
-        $("enviar").textContent = "Enviar pedido por WhatsApp";
-        $("wa").href = "https://wa.me/" + WHATSAPP;
-        $("wa").querySelector("span").textContent = "WhatsApp";
+      const restart = () => { stop(); start(); };
+
+      prev.addEventListener("click", () => { move(-1); restart(); });
+      next.addEventListener("click", () => { move(1); restart(); });
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      carousel.addEventListener("focusin", stop);
+      carousel.addEventListener("focusout", start);
+      viewport.addEventListener("pointerdown", (event) => {
+        pointerDown = true;
+        startX = event.clientX;
+      });
+      viewport.addEventListener("pointerup", (event) => {
+        if (!pointerDown) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 35) { move(delta < 0 ? 1 : -1); restart(); }
+        pointerDown = false;
+      });
+      viewport.addEventListener("pointercancel", () => { pointerDown = false; });
+      window.addEventListener("resize", () => { renderDots(); update(); });
+      renderDots();
+      update();
+      start();
+    });
+
+    // Datos de contacto
+    const WHATSAPP = "522331343478";
+    const $ = (id) => document.getElementById(id);
+    const pedido = [];
+    const money = (amount) => "$" + amount.toFixed(2);
+    const total = () => pedido.reduce((sum, item) => sum + item.cant * item.precio, 0);
+    const textoItem = (item) => `• ${item.cant} pza(s) | Figura: ${item.figura} | Tamaño: ${item.precio === 5 ? "Grande" : "Chica"} | Sabor: ${item.sabor}`;
+    const notaPedido = () => `¡Hola! Soy ${$("nombre").value.trim()}. Me gustaría hacer este pedido:\n\n${pedido.map(textoItem).join("\n")}\n\nTotal estimado: ${money(total())}`;
+
+    function renderPedido() {
+      $("lista").replaceChildren(...pedido.map((item, index) => {
+        const li = document.createElement("li");
+        const detail = document.createElement("span");
+        detail.textContent = textoItem(item);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-btn";
+        remove.textContent = "Quitar";
+        remove.setAttribute("aria-label", `Quitar producto ${index + 1}`);
+        remove.addEventListener("click", () => { pedido.splice(index, 1); renderPedido(); });
+        li.append(detail, remove);
+        return li;
+      }));
+      $("total").textContent = money(total());
+      $("aviso").textContent = "";
+    }
+
+    $("agregar").addEventListener("click", () => {
+      const cantidad = Math.floor(Number($("cant").value));
+      if (!Number.isFinite(cantidad) || cantidad < 1 || cantidad > 999) {
+        $("aviso").textContent = "Escribe una cantidad válida (de 1 a 999).";
+        $("cant").focus();
+        return;
       }
-    </script>
-  </body>
+      pedido.push({cant:cantidad, figura:$("figura").value, sabor:$("sabor").value, precio:Number($("tam").value)});
+      renderPedido();
+      $("cant").value = 1;
+    });
+
+    $("enviar").addEventListener("click", () => {
+      const nombre = $("nombre").value.trim();
+      if (!nombre) { $("aviso").textContent = "Escribe tu nombre para continuar."; $("nombre").focus(); return; }
+      if (!pedido.length) { $("aviso").textContent = "Agrega al menos un producto a tu pedido."; return; }
+      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(notaPedido())}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Menú móvil
+    $("menuToggle").addEventListener("click", () => {
+      const open = $("navLinks").classList.toggle("open");
+      $("menuToggle").setAttribute("aria-expanded", String(open));
+      $("menuToggle").innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    document.querySelectorAll("#navLinks a").forEach((link) => link.addEventListener("click", () => {
+      $("navLinks").classList.remove("open");
+      $("menuToggle").setAttribute("aria-expanded", "false");
+      $("menuToggle").innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+
+    // Visor de fotografías
+    const lightbox = $("lightbox");
+    const lightboxImage = $("lightboxImage");
+    function closeLightbox() { lightbox.classList.remove("open"); document.body.style.overflow = ""; }
+    document.querySelectorAll(".zoomable").forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", `Ampliar imagen: ${img.alt}`);
+      const open = () => {
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        $("lightboxClose").focus();
+      };
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+    });
+    $("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeLightbox(); });
+  </script>
+</body>
 </html>
