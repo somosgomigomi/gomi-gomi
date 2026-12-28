@@ -515,6 +515,22 @@
     const money = (amount) => "$" + amount.toFixed(2);
     const total = () => pedido.reduce((sum, item) => sum + item.cant * item.precio, 0);
     const textoItem = (item) => `• ${item.cant} pza(s) | Figura: ${item.figura} | Tamaño: ${item.precio === 5 ? "Grande" : "Chica"} | Sabor: ${item.sabor}`;
+
+    // Figuras que solo existen en tamaño grande
+    const SOLO_GRANDE = ["Tulipán"];
+    const FIGURAS = [...$("figura").options].map((op) => op.text);
+
+    function filtrarFiguras() {
+      const elegida = $("figura").value;
+      const esChica = $("tam").value === "2.5";
+      const disponibles = FIGURAS.filter((f) => !esChica || !SOLO_GRANDE.includes(f));
+
+      $("figura").replaceChildren(...disponibles.map((f) => new Option(f)));
+      if (disponibles.includes(elegida)) $("figura").value = elegida;
+    }
+
+    $("tam").addEventListener("change", filtrarFiguras);
+    filtrarFiguras();
     const notaPedido = () => `¡Hola! Soy ${$("nombre").value.trim()}. Me gustaría hacer este pedido:\n\n${pedido.map(textoItem).join("\n")}\n\nTotal estimado: ${money(total())}`;
 
     function renderPedido() {
