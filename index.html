@@ -92,6 +92,8 @@
     .send-btn{width:100%;background:#459b70;box-shadow:0 9px 20px rgba(49,125,83,.18)}
     .send-btn:hover{background:#347d59;box-shadow:0 12px 24px rgba(49,125,83,.24)}
     .form-note{min-height:22px;margin:10px 0 0;color:var(--pink-dark);font-size:.85rem}
+    .order-rules{margin:0 0 15px;padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:var(--cream);font-size:.88rem}
+.order-rules ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
     .catalog-section{background:linear-gradient(135deg,#e5f5ec,#effaf4)}
     .figure-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
     .figure-card{overflow:hidden;border:1px solid #dceee2;border-radius:21px;background:#fff;box-shadow:0 8px 25px rgba(49,105,78,.055);transition:transform .25s,box-shadow .25s}
@@ -296,6 +298,13 @@
           <button class="btn btn-outline add-btn" id="agregar" type="button"><i class="fa-solid fa-plus"></i> Agregar al pedido</button>
           <ul class="order-list" id="lista" aria-live="polite"></ul>
           <div class="total-row"><span>Total estimado</span><output id="total" aria-live="polite">$0.00</output></div>
+          <div class="order-rules">
+  <strong><i class="fa-solid fa-circle-info"></i> Antes de pedir</strong>
+  <ul>
+    <li>Haz tu pedido con 3 a 5 días de anticipación, según su tamaño.</li>
+    <li>En pedidos grandes se pide el 50% de anticipo.</li>
+  </ul>
+</div>
           <button class="btn send-btn" id="enviar" type="button"><i class="fa-brands fa-whatsapp"></i> Enviar pedido por WhatsApp</button>
           <p class="form-note" id="aviso" role="status"></p>
         </div>
