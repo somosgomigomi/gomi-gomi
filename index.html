@@ -258,7 +258,7 @@
           </div>
           <ul class="hero-stats">
             <li><strong>Desde $2.50</strong>por pieza</li>
-            <li><strong>7 figuras</strong>para elegir</li>
+            <li><strong>10 figuras</strong>para elegir</li>
             <li><strong>8 sabores</strong>deliciosos</li>
           </ul>
         </div>
@@ -290,7 +290,7 @@
           <div class="order-card-head"><h3>Tu pedido</h3><span><i class="fa-solid fa-wand-magic-sparkles"></i> Personalízalo</span></div>
           <div class="form-grid">
             <div class="field full"><label for="nombre">¿Cómo te llamas?</label><input id="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Escribe tu nombre"></div>
-            <div class="field"><label for="figura">Figura</label><select id="figura"><option>Rosa</option><option>Regalo</option><option>Corazón</option><option>Piña</option><option>Flor</option><option>Margarita</option><option>Tulipán</option></select></div>
+            <div class="field"><label for="figura">Figura</label><select id="figura"><option>Rosa</option><option>Regalo</option><option>Corazón</option><option>Piña</option><option>Flor</option><option>Margarita</option><option>Tulipán</option><option>Girasol</option><option>Dalia</option><option>Hibisco</option></select></div>
             <div class="field"><label for="sabor">Sabor</label><select id="sabor"><option>Fresa</option><option>Grosella</option><option>Mango</option><option>Piña</option><option>Naranja</option><option>Menta</option><option>Tamarindo</option><option>Uva</option></select></div>
             <div class="field"><label for="tam">Tamaño</label><select id="tam"><option value="2.5">Chica · $2.50</option><option value="5">Grande · $5.00</option></select></div>
             <div class="field"><label for="cant">Cantidad</label><input id="cant" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></div>
@@ -317,13 +317,17 @@
         <div class="carousel" data-carousel aria-label="Carrusel de formas y figuras">
           <div class="carousel-viewport">
             <div class="carousel-track">
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-rosa.jpg" alt="Gomita en forma de rosa" loading="lazy"><figcaption>Rosa</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-regalo.jpg" alt="Gomita en forma de regalo" loading="lazy"><figcaption>Regalo</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-corazon.jpg" alt="Gomita en forma de corazón" loading="lazy"><figcaption>Corazón</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-pina.jpg" alt="Gomita en forma de piña" loading="lazy"><figcaption>Piña</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-flor.jpg" alt="Gomita en forma de flor" loading="lazy"><figcaption>Flor</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomitamargarita.jpeg" alt="Gomita en forma de margarita" loading="lazy"><figcaption>Margarita</figcaption></figure>
-              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-tulipan.jpg" alt="Gomita en forma de tulipán" loading="lazy"><figcaption>Tulipán</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/molde-chica-rosa.jpg" alt="Molde de gomita chica en forma de rosa" loading="lazy"><figcaption>Rosa · Chica</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/molde-chica-girasol.jpg" alt="Molde de gomita chica en forma de girasol" loading="lazy"><figcaption>Girasol · Chica</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/molde-chica-dalia.jpg" alt="Molde de gomita chica en forma de dalia" loading="lazy"><figcaption>Dalia · Chica</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/molde-chica-hibisco.jpg" alt="Molde de gomita chica en forma de hibisco" loading="lazy"><figcaption>Hibisco · Chica</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-rosa.jpg" alt="Gomita en forma de rosa" loading="lazy"><figcaption>Rosa · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-regalo.jpg" alt="Gomita en forma de regalo" loading="lazy"><figcaption>Regalo · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-corazon.jpg" alt="Gomita en forma de corazón" loading="lazy"><figcaption>Corazón · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-pina.jpg" alt="Gomita en forma de piña" loading="lazy"><figcaption>Piña · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-flor.jpg" alt="Gomita en forma de flor" loading="lazy"><figcaption>Flor · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomitamargarita.jpeg" alt="Gomita en forma de margarita" loading="lazy"><figcaption>Margarita · Grande</figcaption></figure>
+              <figure class="figure-card"><img class="zoomable" src="fotos/gomita-en-forma-de-tulipan.jpg" alt="Gomita en forma de tulipán" loading="lazy"><figcaption>Tulipán · Grande</figcaption></figure>
             </div>
           </div>
           <div class="carousel-controls">
@@ -516,14 +520,15 @@
     const total = () => pedido.reduce((sum, item) => sum + item.cant * item.precio, 0);
     const textoItem = (item) => `• ${item.cant} pza(s) | Figura: ${item.figura} | Tamaño: ${item.precio === 5 ? "Grande" : "Chica"} | Sabor: ${item.sabor}`;
 
-    // Figuras que solo existen en tamaño grande
-    const SOLO_GRANDE = ["Tulipán"];
+    // En chica solo salen estas; en grande salen todas menos las de SOLO_CHICA
+    const CHICAS = ["Rosa", "Girasol", "Dalia", "Hibisco"];
+    const SOLO_CHICA = ["Dalia", "Hibisco"];
     const FIGURAS = [...$("figura").options].map((op) => op.text);
 
     function filtrarFiguras() {
       const elegida = $("figura").value;
       const esChica = $("tam").value === "2.5";
-      const disponibles = FIGURAS.filter((f) => !esChica || !SOLO_GRANDE.includes(f));
+      const disponibles = FIGURAS.filter((f) => esChica ? CHICAS.includes(f) : !SOLO_CHICA.includes(f));
 
       $("figura").replaceChildren(...disponibles.map((f) => new Option(f)));
       if (disponibles.includes(elegida)) $("figura").value = elegida;
